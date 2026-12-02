@@ -4,11 +4,14 @@
 
 ## Problem
 
-Given an integer array `nums` sorted in **non-decreasing order**, remove the duplicates **in-place** such that each unique element appears only **once**. The **relative order** of the elements should be kept the **same**.
+You are given an integer array `nums` sorted in **non-decreasing order**. Let `k` be the number of distinct elements in `nums`.
 
-Consider the number of *unique elements* in `nums` to be `k​​​​​​​`​​​​​​​. After removing duplicates, return the number of unique elements `k`.
+Your task is to:
 
-The first `k` elements of `nums` should contain the unique numbers in **sorted order**. The remaining elements beyond index `k - 1` can be ignored.
+- Modify nums in-place so that its first k elements contain each distinct value exactly once, in sorted order.
+- Return k.
+
+Only the first `k` elements of `nums` are checked. The remaining elements can have any value, and you do not need to change the length of the array.
 
 **Custom Judge:**
 
@@ -31,6 +34,8 @@ If all assertions pass, then your solution will be **accepted**.
 
  
 
+Original
+C++
 **Example 1:**
 
 ```
@@ -63,26 +68,22 @@ It does not matter what you leave beyond the returned k (hence they are undersco
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 22.6 MB (beats 51.94%)  
-**Submitted:** 2026-09-23T18:27:33.939Z  
+**Memory:** 22.5 MB (beats 51.38%)  
+**Submitted:** 2026-12-02T21:25:46.557Z  
 
 ```cpp
 class Solution {
 public:
     int removeDuplicates(vector<int>& nums) {
-        if (nums.empty())
-            return 0;
-
-        int k = 1;
-
-        for (int i = 1; i < nums.size(); i++) {
-            if (nums[i] != nums[i - 1]) {
-                nums[k] = nums[i];
-                k++;
+        if(nums.size()==0) return 0;
+        int i=0;
+        for(int j=1; j<nums.size(); j++){
+            if( nums[j] != nums[i]){
+                i++;
+                nums[i]=nums[j];
             }
         }
-
-        return k;
+        return i+1;
     }
 };
 ```
