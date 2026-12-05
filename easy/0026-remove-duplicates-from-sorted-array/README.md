@@ -68,8 +68,8 @@ It does not matter what you leave beyond the returned k (hence they are undersco
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 22.5 MB (beats 51.38%)  
-**Submitted:** 2026-12-02T21:25:46.557Z  
+**Memory:** 22.6 MB (beats 49.78%)  
+**Submitted:** 2026-12-05T16:47:39.389Z  
 
 ```cpp
 class Solution {
