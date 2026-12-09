@@ -10,6 +10,8 @@ Notice that the solution set must not contain duplicate triplets.
 
  
 
+Original
+C++
 **Example 1:**
 
 ```
@@ -52,9 +54,9 @@ Explanation: The only possible triplet sums up to 0.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 51 ms (beats 41.38%)  
-**Memory:** 29.1 MB (beats 45.96%)  
-**Submitted:** 2026-09-18T18:13:55.175Z  
+**Runtime:** 52 ms (beats 37.96%)  
+**Memory:** 29.1 MB (beats 39.42%)  
+**Submitted:** 2026-12-09T17:46:18.386Z  
 
 ```cpp
 class Solution {
@@ -67,10 +69,10 @@ public:
 
         int n = nums.size();
 
-        for(int i = 0; i < n - 2; i++) {
+        for(int i = 0; i < n; i++) {
 
             // Skip duplicate first numbers
-            if(i > 0 && nums[i] == nums[i - 1])
+            if(i > 0 && nums[i] == nums[i-1])
                 continue;
 
             int left = i + 1;
@@ -83,23 +85,23 @@ public:
                 if(sum == 0) {
 
                     ans.push_back({
-                        nums[i],
-                        nums[left],
-                        nums[right]
+                        nums[i], nums[left], nums[right]
                     });
-
-                    // Skip duplicate left values
-                    while(left < right &&
-                          nums[left] == nums[left + 1])
-                        left++;
-
-                    // Skip duplicate right values
-                    while(left < right &&
-                          nums[right] == nums[right - 1])
-                        right--;
 
                     left++;
                     right--;
+
+                    // Skip duplicate left values
+                    while(left < right &&
+                          nums[left] == nums[left-1]) {
+                        left++;
+                    }
+
+                    // Skip duplicate right values
+                    while(left < right &&
+                          nums[right] == nums[right+1]) {
+                        right--;
+                    }
                 }
 
                 else if(sum < 0) {
